@@ -1,4 +1,3 @@
-# Module
 ## COURSE_AGGREGATORS
 The outgoing APIs that send course information to the dashboards. 
 1. Sets the sources to the time spent on a task and the reconstruct reducers.
