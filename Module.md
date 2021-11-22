@@ -7,9 +7,9 @@
 
 ## Define COURSE_AGGREGATORS
 The outgoing APIs that send course information to the dashboards. 
-1. '"sources":' is used to set the sources to the reducers whose outputs are aggregated. In this case it is the time spent on a task and the reconstruct reducers.
-2. '"cleaner":'Passes each individual student through a specified cleaner.
-3. Use '"aggregator":' to pass an array of the output through a specified aggregator.
+1. "sources": is used to set the sources to the reducers whose outputs are aggregated. In this case it is the time spent on a task and the reconstruct reducers.
+2. "cleaner": Passes each individual student through a specified cleaner.
+3. Use "aggregator" to pass an array of the output through a specified aggregator.
 4. Return information to the dashboard of a student that doesn't have any data by declaring "default-data" and inputting the desired information in there. 
 If the student does have data, they shouldn't have the fields that involve reconstruction or
 the time spent on the task. 
