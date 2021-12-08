@@ -2,8 +2,7 @@
 1. Type in NAME = <The name you want the module to be>
 
 ## Required Imports
-1. writing_observer.aggregator
-2. writing_observer.writing_analysis
+Import required files like analysis or pipeline files.
 
 ## Define COURSE_AGGREGATORS
 The outgoing APIs that send course information to the dashboards. 
@@ -20,7 +19,8 @@ Processes the incoming information related to the students.
 ## Define Reducers
 Controls the incoming event APIs. It has the context and function for the APIs to use.
 1. Declare a 'context' for the reducer to use.
-2. Define a 'function' that takes in a pipeline to use.
+2. Define a 'function' that specifies the specific function to use. If the function is in a different file, make sure to
+import that file.
 
 ## Define THIRD_PARTY
 Contains the required client-side JavaScript downloads
