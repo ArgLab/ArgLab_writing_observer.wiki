@@ -21,6 +21,7 @@ Configuration options:
 [https://docs.confluent.io/platform/current/installation/configuration/broker-configs.html](https://docs.confluent.io/platform/current/installation/configuration/broker-configs.html)
 
 ## Topics
+
 Topics are logs. Topics are labels for different types of events. They are used when reading/writing to the server to better store events. Each topic is stored on the disc. Each topic can also have an expiration date. Any event that is older than the specified expiration timeframe (last 30 days, 3 years, or never, etc.) will be removed from the topic. Newer Kafka servers, which no longer use ZooKeeper, can handle millions of topics. See Stack Overflow post snippet below.
 
 “**Update March 2021**: With Kafka's new KRaft mode, which entirely removes ZooKeeper from Kafka's architecture, a Kafka cluster can handle millions of topics/partitions. See[ https://www.confluent.io/blog/kafka-without-zookeeper-a-sneak-peek/](https://www.confluent.io/blog/kafka-without-zookeeper-a-sneak-peek/) for details.
@@ -28,6 +29,43 @@ Topics are logs. Topics are labels for different types of events. They are used 
 [https://stackoverflow.com/a/32963227/9115551](https://stackoverflow.com/a/32963227/9115551)
 
 We can use various levels of topics. Messages can be sent to multiple topics making hierarchical topics possible. We can use topics for each student, each classroom, each day. We can keep a 30 day topic for a more recent analysis and an overall topic.
+
+Creating topics:
+```python
+from kafka.admin import KafkaAdminClient, NewTopic
+from kafka.errors import TopicAlreadyExistsError
+
+admin_client = KafkaAdminClient(
+    bootstrap_servers=[server1, server2],
+    client_id='test'
+)
+
+topics = [
+    NewTopic(
+        'new_topic',            # topic name
+        num_partitions=1,       # number of partitions for the topic
+        replication_factor=1,   # replication factor of partitions
+        # topic_configs=        # https://kafka.apache.org/documentation.html#topicconfigs
+        # The topic configs can be used to set expiration dates of logs and compact them
+    )
+]
+
+try:
+    admin_client.create_topics(topics)
+except TopicAlreadyExistsError as e:
+    print('Unable to create topic:\n', e)
+```
+
+Listing topics:
+```python
+from kafka import KafkaConsumer
+
+consumer = KafkaConsumer(
+    bootstrap_servers=[server1, server2]
+)
+
+print(consumer.topics())
+```
 
 ## Partitions
 
@@ -37,9 +75,40 @@ Partitions are where the events are located within the topics. These can be dist
 
 To write to the Kafka server, you need to run a KafkaProducer. Pass the Kafka server location (single string or multiple with list). Specify how to parse the messages (value_serializer). Then whenever we send, we specify the topic and message to send. Each message can be sent to more than one topic.
 
+```python
+import json
+from kafka import KafkaProducer
+from time import sleep
+
+producer = KafkaProducer(
+    bootstrap_servers=[server1, server2],  # list of Broker servers
+    api_version=(2, 8, 1),  # Kafka version running on Broker
+    value_serializer=lambda x: json.dumps(x).encode('utf-8')  # what to do with the data before sending it
+)
+
+# send some data to the Kafka server
+topic = 'test_topic'
+for n in range(100):
+    data = {'num': n}
+    producer.send(topic, value=data)  # depending on the configuration of the Broker, this will automatically create the topic if its not already present
+    sleep(1)
+```
+
 ## Reading from the server
 
 To read from the kafka server, you need to run a KafkaConsumer. Pass the Kafka topic you wish to subscribe to and the Kafka servers to connect to (singular string or multiple with list). Run a while forever loop to iterate over the messages within that log file. Need to specify how to read the messages (value_deserializer). This will read all current events within a given topic and continue listening for more data.
+
+```python
+from kafka import KafkaConsumer
+
+consumer = KafkaConsumer(
+    'test_topic',  # topic we want to read from
+    bootstrap_servers=[server1, server2],  # list of Broker servers
+    api_version=(2, 8, 1),  # Kafka version running on Broker
+    value_deserializer=lambda x: json.loads(x.decode('utf-8')),  # how to parse the data
+    auto_offset_reset='earliest'  # determine where in the topic to start reading from
+)
+```
 
 ## Securing the server
 
