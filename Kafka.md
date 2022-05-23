@@ -59,6 +59,63 @@ There are multiple ways to secure the Kafka Broker using either Mutual TLS (mTLS
 * SASL GSSAPI
 Only for Kerberos, so probably not for us
 
+### Set up notes for Mutual TLS
+
+The following code chunks are various commands I used to try and set up mutual TLS. The `keytool -keystore server.keystore.jks -alias localhost -import -file cert-signed` command fails because no file named `cert-signed` is found. The guide I followed for these commands are a mix of the official confluent documentation and the following link:
+[https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/20.0.x?topic=emitter-preparing-ssl-certificates-kafka](https://www.ibm.com/docs/en/cloud-paks/cp-biz-automation/20.0.x?topic=emitter-preparing-ssl-certificates-kafka)
+
+```bash
+keytool -keystore server.keystore.jks -alias localhost -validity 365 -genkey -keyalg RSA
+keytool -keystore client.keystore.jks -alias localhost -validity 365 -genkey -keyalg RSA
+
+openssl req -new -x509 -keyout ca-key -out ca-cert -days 365
+
+keytool -keystore server.keystore.jks -alias localhost -certreq -file cert-file
+keytool -keystore client.keystore.jks -alias localhost -certreq -file cert-file
+
+keytool -keystore server.keystore.jks -alias CARoot -import -file ca-cert
+keytool -keystore server.keystore.jks -alias localhost -import -file cert-signed
+
+keytool -keystore client.keystore.jks -alias CARoot -import -file ca-cert
+keytool -keystore client.keystore.jks -alias localhost -import -file cert-signed
+
+keytool -keystore server.truststore.jks -alias CARoot -import -file ca-cert
+keytool -keystore client.truststore.jks -alias CARoot -import -file ca-cert
+
+/home/kafka/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9093 --topic test --from-beginning --consumer.config /home/kafka/kafka/config/client-ssl.properties
+```
+
+config/server.properties
+```
+listeners=PLAINTEXT://localhost:9092,SSL://localhost:9093
+advertised.listeners=PLAINTEXT://localhost:9092,SSL://localhost:9093
+ssl.keystore.location=/home/kafka/server.keystore.jks
+ssl.keystore.password=whitegum
+ssl.key.password=whitegum
+ssl.truststore.location=/home/kafka/server.truststore.jks
+ssl.truststore.password=whitegum
+ssl.client.auth=required
+ssl.enabled.protocols=TLSv1.2
+ssl.truststore.type=JKS
+ssl.keystore.type=JKS
+ssl.secure.random.implementation=SHA1PRNG
+ssl.endpoint.identification.algorithm=
+```
+
+config/client-ssl.properties
+```
+security.protocol=SSL
+ssl.truststore.location=/home/kafka/client.truststore.jks
+ssl.truststore.password=whitegum
+ssl.keystore.location=/home/kafka/client.keystore.jks
+ssl.keystore.password=whitegum
+ssl.key.password=whitegum
+ssl.enabled.protocols=TLSv1.2
+ssl.truststore.type=JKS
+ssl.keystore.type=JKS
+ssl.endpoint.identification.algorithm=
+```
+
 ## Deleting data
 
 Kafka can handle topic deletion. There is some work that needs to be done for it to happen though. We need to make sure that the Broker is set up to allow for topic deletion. It does not appear to be possible to remove specific keys from a given topic. We can delete up to a given offset though.
