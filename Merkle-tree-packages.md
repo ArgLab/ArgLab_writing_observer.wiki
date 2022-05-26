@@ -4,7 +4,7 @@ This page explores a few different Merkle tree implementations available in Pyth
 
 ## pymerkle
 
-[https://pymerkle.readthedocs.io/en/latest/tree-object.html](https://pymerkle.readthedocs.io/en/latest/tree-object.html)
+[https://pymerkle.readthedocs.io/en/latest/](https://pymerkle.readthedocs.io/en/latest/)
 
 ```python
 from pymerkle import MerkleTree
