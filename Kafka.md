@@ -230,6 +230,8 @@ This is a highly specialized database for consuming events. This is essentially 
 * Reading/Writing to Kafka with Python
     * Uses simple Producer and Consumer to publish and subscribe to messages
     * [https://www.javatpoint.com/kafka-in-python](https://www.javatpoint.com/kafka-in-python)
+* Confluent Kafka python overview
+    * [https://docs.confluent.io/kafka-clients/python/current/overview.html](https://docs.confluent.io/kafka-clients/python/current/overview.html)
 
 # Apache Spark
 
