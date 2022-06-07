@@ -67,9 +67,16 @@ consumer = KafkaConsumer(
 print(consumer.topics())
 ```
 
-## Partitions
+### Partitions
 
 Partitions are where the events are located within the topics. These can be distributed across systems. Messages with the same key will always go in the same partition via a hash function. If we use a student as the key, all their events will always be located on the same partition.Using a key will also preserve order for the given event. If it does not contain a key, events are added to partitions in a round robin fashion.
+
+### Looking up messages by Key
+
+We need to iterate over messages in order to find a given key. The following excerpt details this:
+
+> Kafka isn't indexed by key though, it's indexed by offset, and optionally by [timestamp](https://stackoverflow.com/a/45221550/6356). If you need to lookup a key then you'll need to materialize the data to a system that's been designed to lookup by key: relational database, key value store, or some index. You can do this pretty easily with Kafka Connect, or if you'd like to build it into your service you could use the [interactive queries feature of Kafka Streams](https://kafka.apache.org/20/documentation/streams/developer-guide/interactive-queries.html).
+ - [How to get message by key from kafka topic - Stack Overflow](https://stackoverflow.com/a/52186281/9115551)
 
 ## Writing to the server
 
