@@ -71,6 +71,10 @@ print(consumer.topics())
 
 Partitions are where the events are located within the topics. These can be distributed across systems. Messages with the same key will always go in the same partition via a hash function. If we use a student as the key, all their events will always be located on the same partition.Using a key will also preserve order for the given event. If it does not contain a key, events are added to partitions in a round robin fashion.
 
+There exists various ways to set-up the partition aside from using the default hash and mod methodology. However, if we are using the `confluent-kafka` Python implementation, custom partitioners are not supporter. See [this linked Github issue](https://github.com/confluentinc/confluent-kafka-python/issues/1342) on the Repository for more information.
+
+> Custom partitioners are currently not supported.
+
 ### Looking up messages by Key
 
 We need to iterate over messages in order to find a given key. The following excerpt details this:
