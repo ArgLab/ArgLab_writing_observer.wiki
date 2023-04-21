@@ -5,6 +5,7 @@
     3. [Using RedHat Server (remote)](#installing_writing_observer_on_remote_redhat_server)
     4. [Potential Errors during Installation](#installing_writing_observer_potential_errors)
 2. [**Streaming Writing Observer**](#streaming_writing_observer)
+3. [**Setting up Google Auth**](#setting_up_google_auth)
 
 ## Installing Writing Observer <a name="installing_writing_observer"></a>
 ![macOS](https://img.shields.io/badge/mac%20os-000000?style=for-the-badge&logo=macos&logoColor=F0F0F0) <a name="installing_writing_observer_on_mac"/> 
@@ -150,6 +151,6 @@ python learning_observer
 python3 stream_writing.py --streams=10 --gpt3=argument
 ```
 
-
-
+## Setting up Google Auth <a name="setting_up_google_auth"></a>
+[TODO]
 
