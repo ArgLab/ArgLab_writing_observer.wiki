@@ -1,10 +1,10 @@
 ## Table of Content
-1. [Installing Writing Observer on Mac](#installing_writing_observer)
-    1. [Using Mac](#installing_writing_observer_on_mac) 
-    2. [Using Windows](#installing_writing_observer_on_windows)
-    3. [Using Remote RedHat Server](#installing_writing_observer_on_remote_redhat_server)
+1. [**Installing Writing Observer on Mac**](#installing_writing_observer)
+    1. [Using Mac (locally)](#installing_writing_observer_on_mac) 
+    2. [Using Windows (locally)](#installing_writing_observer_on_windows)
+    3. [Using RedHat Server (remote)](#installing_writing_observer_on_remote_redhat_server)
     4. [Potential Errors during Installation](#installing_writing_observer_potential_errors)
-2. [Streaming Writing Observer](#streaming_writing_observer)
+2. [**Streaming Writing Observer**](#streaming_writing_observer)
 
 ## Installing Writing Observer <a name="installing_writing_observer"></a>
 ![macOS](https://img.shields.io/badge/mac%20os-000000?style=for-the-badge&logo=macos&logoColor=F0F0F0) <a name="installing_writing_observer_on_mac"/> 
@@ -61,7 +61,7 @@ python util/lo_passwd.py --username johndamilola --password TrwDcFurInKVCkh8VR2c
 [TODO]
 
 ![Red Hat](https://img.shields.io/badge/Red%20Hat-EE0000?style=for-the-badge&logo=redhat&logoColor=white) <a name="installing_writing_observer_on_remote_redhat_server" />
-### Using Remote RedHat Server 
+### Using RedHat Server (remote)
 
 > Requirements: 
 > The existing system depends upon Python 3.9. 
@@ -99,7 +99,7 @@ Also, the script: ArgLab_Writing_Observer/servermanagement/RunLearningObserver.s
 This will run and display the progress locally
 
 
-### **Potential errors:** <a name="installing_writing_observer_potential_errors"></a>
+### :bug: **Potential errors:** <a name="installing_writing_observer_potential_errors"></a>
 
 ```
 LookupError: 
