@@ -1,12 +1,14 @@
 ## Table of Content
 1. [Installing Writing Observer on Mac](#installing_writing_observer)
-    1. [Using Mac](#installing_writing_observer_on_mac)
+    1. [Using Mac](#installing_writing_observer_on_mac) 
     2. [Using Windows](#installing_writing_observer_on_windows)
-    3. [Potential Errors during Installation](#installing_writing_observer_potential_errors)
+    3. [Using Remote RedHat Server](#installing_writing_observer_on_remote_redhat_server)
+    4. [Potential Errors during Installation](#installing_writing_observer_potential_errors)
 2. [Streaming Writing Observer](#streaming_writing_observer)
 
 ## Installing Writing Observer <a name="installing_writing_observer"></a>
-### Using Mac <a name="installing_writing_observer_on_mac"></a>
+![macOS](https://img.shields.io/badge/mac%20os-000000?style=for-the-badge&logo=macos&logoColor=F0F0F0) <a name="installing_writing_observer_on_mac"/> 
+### Using Mac
 
 **Step 1:** Create a virtual environment
 
@@ -54,8 +56,48 @@ python util/lo_passwd.py --username johndamilola --password TrwDcFurInKVCkh8VR2c
 
 **Step 6:** Install all the other AWE components using the Github Readme
 
-### Using Windows <a name="installing_writing_observer_on_windows"></a>
+![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white) <a name="installing_writing_observer_on_windows"/>
+### Using Windows 
 [TODO]
+
+![Red Hat](https://img.shields.io/badge/Red%20Hat-EE0000?style=for-the-badge&logo=redhat&logoColor=white) <a name="installing_writing_observer_on_remote_redhat_server" />
+### Using Remote RedHat Server 
+
+> Requirements: 
+> The existing system depends upon Python 3.9. 
+> Because these machines are within the NCSU firewall you can only access them on campus using the ncsu wireless network not ncsu-guest, or inside the vpn.  See vpn.ncsu.edu
+> All of the test platforms are RHEL 8 boxes which are managed by Puppet. Because they are managed by puppet your home directory does not exist when you log out.  So all of your installation and coding work should be done in a shared directory: /usr/local/share/projects
+
+**Step 1:** Create a directory in the shared directory
+```
+cd /usr/local/share/projects
+mkdir your_directory_name
+cd your_directory_name
+```
+
+NOTE: There is already a directory called WritingObserver-Lynch for Dr. Lynch’s development alone
+
+**Step 2:** Clone Arglab_Writing_Observer repo along with all of the other workbench repos in your created directory
+
+**Step 3:** Change ownership to yourself for editing
+man chown
+
+Also, you will need to use sudo for the directory creation commands and you have sudo access to your target machines.
+
+**Step 4:** Install the software via scripts that are located in the Arglab_Writing_Observer/servermanagement directory and the AWE_Workbench/installation directory. In the former you have a script called SetupVENV.sh which we use to create the python virtual environment that WritingObserver lives in.  The second  AddWOtoVENV.sh will install the WO package into it along with the basic python requirements.
+
+NOTE: When you run this there is a step where it will install the dash components which come from a shared repo.  It may ask you to approve this.  Say yes. In the latter there is a script called AddAWEtoVENV.sh which will perform the same installation function for the existing VENV. You should run this next.
+
+**Step 5:** After installing the code, run the server using the script in ArgLab_Writing_Observer/servermanagement/RunLearningObserver.sh
+
+NOTE: that because you are running this on a different system it will not be receiving student writing data.  To do that you will need to install a tweaked form of the plugin on your machine that points to your server.
+
+Also, the script: ArgLab_Writing_Observer/servermanagement/RunLearningObserver.sh  runs the server process in a fork via the nohup command.  on line 34.  To get interactive execution you can replace that line with the following:
+
+```python learning_observer```
+
+This will run and display the progress locally
+
 
 ### **Potential errors:** <a name="installing_writing_observer_potential_errors"></a>
 
