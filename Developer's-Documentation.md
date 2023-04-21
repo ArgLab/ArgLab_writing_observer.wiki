@@ -1,6 +1,17 @@
-# Installing Writing Observer on Mac
+## Table of Content
+1. [Installing Writing Observer on Mac](#installing_writing_observer)
+    1. [Using Mac](#installing_writing_observer_on_mac)
+    2. [Using Windows](#installing_writing_observer_on_windows)
+    3. [Potential Errors](#installing_writing_observer_potential_errors)
+2. [Some paragraph](#paragraph1)
+    1. [Sub paragraph](#subparagraph1)
+3. [Another paragraph](#paragraph2)
 
-Run the following commands in the terminal
+
+## Installing Writing Observer <a name="installing_writing_observer"></a>
+### Using Mac <a name="installing_writing_observer_on_mac"></a>
+
+Create a virtual environment
 
 ```
 mkvirtualenv learning_observer
@@ -46,7 +57,10 @@ python util/lo_passwd.py --username johndamilola --password TrwDcFurInKVCkh8VR2c
 
 Install all the other AWE components using the Github Readme
 
-### **Potential errors:**
+### Using Windows <a name="installing_writing_observer_on_windows"></a>
+[TODO]
+
+### **Potential errors:** <a name="installing_writing_observer_potential_errors"></a>
 
 ```
 LookupError: 
