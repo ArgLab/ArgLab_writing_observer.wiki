@@ -55,6 +55,11 @@ Or move **courses.json.template** to **course_lists** and rename it to **coursel
 python util/lo_passwd.py --username johndamilola --password TrwDcFurInKVCkh8VR2csQ --filename passwd.lo
 ```
 
+**Step 6:** Run the learning observer
+```
+python learning_observer
+```
+
 **Step 6:** Install all the other AWE components using the Github Readme
 
 ![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white) <a name="installing_writing_observer_on_windows"/>
@@ -78,18 +83,61 @@ cd your_directory_name
 
 NOTE: There is already a directory called WritingObserver-Lynch for Dr. Lynch’s development alone
 
-**Step 2:** Clone Arglab_Writing_Observer repo along with all of the other workbench repos in your created directory
+**Step 2:** Create a directory for the Repositories and for VirtualENVs
+```
+mkdir Repositories && mkdir VirtualENVs
+```
 
-**Step 3:** Change ownership to yourself for editing
+**Step 3:** Clone Arglab_Writing_Observer repo along with all of the other workbench repos into your **Repositories** directory
+
+**Step 4:** Change ownership to yourself for editing
+```
 man chown
+```
 
-Also, you will need to use sudo for the directory creation commands and you have sudo access to your target machines.
+> Also, you will need to use sudo for the directory creation commands and you have sudo access to your target machines.
 
-**Step 4:** Install the software via scripts that are located in the Arglab_Writing_Observer/servermanagement directory and the AWE_Workbench/installation directory. In the former you have a script called SetupVENV.sh which we use to create the python virtual environment that WritingObserver lives in.  The second  AddWOtoVENV.sh will install the WO package into it along with the basic python requirements.
+**Step 5:** Install the software via scripts that are located in the Arglab_Writing_Observer/servermanagement directory and the AWE_Workbench/installation directory. In the former you have a script called SetupVENV.sh which we use to create the python virtual environment that WritingObserver lives in.  The second AddWOtoVENV.sh will install the WO package into it along with the basic python requirements.
 
-NOTE: When you run this there is a step where it will install the dash components which come from a shared repo.  It may ask you to approve this.  Say yes. In the latter there is a script called AddAWEtoVENV.sh which will perform the same installation function for the existing VENV. You should run this next.
+```
+cd Arglab_Writing_Observer
+bash servermanagement/SetupVENV.sh <your_env_name> ../../../VirtualENVs/
+bash servermanagement/AddWOtoVENV.sh ./../../../VirtualENVs/<your_env_name>/
+```
 
-**Step 5:** After installing the code, run the server using the script in ArgLab_Writing_Observer/servermanagement/RunLearningObserver.sh
+> NOTE: When you run this there is a step where it will install the dash components which come from a shared repo.  It may ask you to approve this.  Say yes. In the latter there is a script called AddAWEtoVENV.sh which will perform the same installation function for the existing VENV. You should run this next.
+
+**Step 6:** Create **creds.yaml** configuration file from **creds.yaml.example** and move it to ArgLab_writing_observer/learning_observer/
+python learning_observer
+
+In the **creds.yaml**, do the following
+* Comment out the **auth.google_auth** section if you are not using Google Auth
+* Update **aio.session_secret** to another random key
+* Update **kvs** config to the below
+
+```
+kvs:
+    type: redis_ephemeral
+    expiry: 6000
+```
+
+**Step 7:** Create **course_lists** and **course_rosters** folders inside static_data
+
+```
+Mkdir ArgLab_writing_observer/learning_observer/learning_observer/static_data/course_lists/
+Mkdir ArgLab_writing_observer/learning_observer/learning_observer/static_data/course_rosters/
+```
+
+Use this script to create a course list or course roster **ArgLab_writing_observer/learning_observer/learning_observer/static_data/make_google_classroom_test_courses.py**
+
+Or move **courses.json.template** to **course_lists** and rename it to **courselist-pwd-{username}.json** where _{username}_ is your username for Learning Observer
+
+**Step 8:** Create a **password** using the **passwd.lo** file
+```
+python util/lo_passwd.py --username johndamilola --password TrwDcFurInKVCkh8VR2csQ --filename passwd.lo
+```
+
+**Step 9:** After installing the code, run the server using the script in ArgLab_Writing_Observer/servermanagement/RunLearningObserver.sh
 
 NOTE: that because you are running this on a different system it will not be receiving student writing data.  To do that you will need to install a tweaked form of the plugin on your machine that points to your server.
 
@@ -98,6 +146,8 @@ Also, the script: ArgLab_Writing_Observer/servermanagement/RunLearningObserver.s
 ```python learning_observer```
 
 This will run and display the progress locally
+
+**Step 10:** Install all the other AWE components using the Github Readme
 
 
 ### :bug: **Potential errors:** <a name="installing_writing_observer_potential_errors"></a>
