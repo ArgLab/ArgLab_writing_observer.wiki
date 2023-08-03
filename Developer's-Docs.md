@@ -184,6 +184,37 @@ AttributeError: 'str' object has no attribute 'decode'. Did you mean: 'encode'?
 ```
 **Fix:** uninstall and reinstall py-bcrypt
 
+```ModuleNotFound : No module named "gitserve" ```
+**Fix:** go into the gitserve directory and pip install .
+
+```ModuleNotFoundError: No module named 'recordclass'
+
+ingObserver_Pradeep/VirtualEnv/LOVenv/include -I/usr/include/python3.9 -c lib/recordclass/_dataobject.c -o build/temp.linux-x86_64-cpython-39/lib/recordclass/_dataobject.o
+      lib/recordclass/_dataobject.c:25:10: fatal error: Python.h: No such file or directory
+       #include "Python.h"
+                ^~~~~~~~~~
+      compilation terminated.
+      error: command '/usr/bin/gcc' failed with exit code 1
+      [end of output]
+
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for recordclass
+  Running setup.py clean for recordclass
+
+Failed to build recordclass
+ERROR: Could not build wheels for recordclass, which is required to install pyproject.toml-based projects
+```
+**Fix:** sudo yum install python39-devel   # for python3.x installs
+
+```Bug: Any 'ModuleNotFoundError'```
+**Fix:** pip install module_name
+
+
+```Error: nvm: command not found or npm: command not found```
+**Fix:** Run curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.4/install.sh | bash 
+
+
+
 ## Streaming Writing Observer <a name="streaming_writing_observer"/>
 
 **Step 1:** Start redis server: 
