@@ -55,13 +55,13 @@ Or move **courses.json.template** to **course_lists** and rename it to **coursel
 python util/lo_passwd.py --username johndamilola --password TrwDcFurInKVCkh8VR2csQ --filename passwd.lo
 ```
 
-**Step 6:** Run the learning observer
+**Step 6:** Install all the other AWE components using the Github Readme
+https://github.com/ArgLab/AWE_Components
+
+**Step 7:** Run the learning observer
 ```
 python learning_observer
 ```
-
-**Step 6:** Install all the other AWE components using the Github Readme
-https://github.com/ArgLab/AWE_Components
 
 ![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white) <a name="installing_writing_observer_on_windows"/>
 ### Using Windows 
