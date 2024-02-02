@@ -61,6 +61,7 @@ python learning_observer
 ```
 
 **Step 6:** Install all the other AWE components using the Github Readme
+https://github.com/ArgLab/AWE_Components
 
 ![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white) <a name="installing_writing_observer_on_windows"/>
 ### Using Windows 
